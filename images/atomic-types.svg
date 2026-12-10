@@ -7,7 +7,7 @@
    width="1201.3333"
    height="428"
    viewBox="0 0 1201.3333 428"
-   sodipodi:docname="atomic-types.pdf"
+   sodipodi:docname="atomic-types.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -34,6 +34,13 @@
        margin="0"
        bleed="0" />
   </sodipodi:namedview>
+  <rect
+     style="fill:#ffffff;stroke-width:2.4378"
+     id="rect1"
+     width="1201.3333"
+     height="428"
+     x="0"
+     y="0" />
   <g
      id="g1"
      inkscape:groupmode="layer"
@@ -46,34 +53,40 @@
     <text
        id="text1"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,332.28125,81.598959)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="345.88638"
+       y="81.333321"><tspan
          id="tspan1"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0 0 -0.18200317 -0.33600587 0 0.3220056 0.30800536 -0.18200317"
-         y="0">processor</tspan><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="345.88638"
+         dx="0 0 0 -0.24267089 -0.44800782 0 0.42934078 0.4106738 -0.24267089"
+         y="81.333321">processor</tspan><tspan
          id="tspan2"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="-30.999998"
-         y="14.000006"> </tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="304.55304"
+         y="100"> </tspan></text>
     <text
        id="text2"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,297.61458,100.26563)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="311.21973"
+       y="99.999992"><tspan
          id="tspan3"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0.37800658 0.084001459 0 -0.2240039 0 -0.21000366 -0.29400513 -0.18200317 -0.3500061 -0.2240039 -0.21000366 0 -0.084001459 -0.18200317 0 0 0.084001459"
-         y="0">t1 : (Lock) Modify</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="311.21973"
+         dx="0 0.50400877 0.11200194 0 -0.29867184 0 -0.28000486 -0.39200681 -0.24267089 -0.4666748 -0.29867184 -0.28000486 0 -0.11200194 -0.24267089 0 0 0.11200194"
+         y="99.999992">t1 : (Lock) Modify</tspan></text>
     <text
        id="text3"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,318.28125,118.93229)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="331.88638"
+       y="118.66666"><tspan
          id="tspan4"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0.37800658 0.084001459 0 -0.2240039 0 -0.084001459 -0.18200317 0 0 0.084001459 0.3500061"
-         y="0">t4 : Modify v</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="331.88638"
+         dx="0 0.50400877 0.11200194 0 -0.29867184 0 -0.11200194 -0.24267089 0 0 0.11200194 0.4666748"
+         y="118.66666">t4 : Modify v</tspan></text>
     <path
        id="path4"
        d="m 461.711,40 h 223 v 64 h -223 z"
@@ -82,39 +95,45 @@
     <text
        id="text4"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,717.61458,72.265625)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="744.8938"
+       y="74.115746"><tspan
          id="tspan5"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0 0 -0.18200317 -0.33600587 0 0.3220056 0.30800536 -0.18200317"
-         y="0">processor</tspan><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="744.8938"
+         dx="0 0 0 -0.24267089 -0.44800782 0 0.42934078 0.4106738 -0.24267089"
+         y="74.115746">processor</tspan><tspan
          id="tspan6"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="-15.000001"
-         y="14.000006"> </tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="724.8938"
+         y="92.782417"> </tspan></text>
     <text
        id="text6"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,704.28125,90.932292)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="730.37891"
+       y="91.124863"><tspan
          id="tspan7"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0.37800658 0.084001459 0 -0.2240039 0 0.33600587 -0.25200438 -0.16800293 0 0 0 0.28000489"
-         y="0">t1 : v_old = v</tspan><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="730.37891"
+         dx="0 0.50400877 0.11200194 0 -0.29867184 0 0.44800782 -0.33600584 -0.22400391 0 0 0 0.37333983"
+         y="91.124863">t1 : v_old = v</tspan><tspan
          id="tspan8"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="-29.499998"
-         dx="0 0.37800658 0.084001459 0 -0.2240039 0 -0.084001459 -0.18200317 0 0 0.084001459 0.3500061 0 0 0 0 0.36400634 -0.098001711 0.37800658 0 -0.25200438"
-         y="14.000006">t2 : Modify private_v</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="691.04559"
+         dx="0 0.50400877 0.11200194 0 -0.29867184 0 -0.11200194 -0.24267089 0 0 0.11200194 0.4666748 0 0 0 0 0.48534179 -0.13066894 0.50400877 0 -0.33600584"
+         y="109.79153">t2 : Modify private_v</tspan></text>
     <text
        id="text8"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,626.28125,128.26563)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="652.37891"
+       y="128.45821"><tspan
          id="tspan9"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0.37800658 0.084001459 0 -0.2240039 0 -0.21000366 -0.21000366 -0.18200317 0.2240039 0 -0.098001711 0 0 -0.21000366 0 0.33600587 -0.25200438 -0.18200317 0 0.070001222 0 0.2240039 -0.098001711 0.37800658 -0.33600587"
-         y="0">t4 : (Compare) v_old match v</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="652.37891"
+         dx="0 0.50400877 0.11200194 0 -0.29867184 0 -0.28000486 -0.28000486 -0.24267089 0.29867184 0 -0.13066894 0 0 -0.28000486 0 0.44800782 -0.33600584 -0.24267089 0 0.093334958 0 0.29867184 -0.13066894 0.50400877 -0.44800782"
+         y="128.45821">t4 : (Compare) v_old match v</tspan></text>
     <path
        id="path9"
        d="m 100.211,170 h 138 v 38 h -138 z"
@@ -123,17 +142,19 @@
     <text
        id="text9"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,144.28125,246.93229)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="156.87642"
+       y="246.87433"><tspan
          id="tspan10"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0.15400268 0 -0.11200195 0 0 0 0 0 0 0.28000489 -0.18200317 0 0 -0.33600587"
-         y="0">Shared Resource</tspan><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="156.87642"
+         dx="0 0.2053369 0 -0.14933592 0 0 0 0 0 0 0.37333983 -0.24267089 0 0 -0.44800782"
+         y="246.87433">Shared Resource</tspan><tspan
          id="tspan11"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="3.500005"
-         dx="0 0.37800658 -0.18200317 0 -0.33600587 -0.18200317 0.2240039 0.2240039 0 0 0 -0.3500061 -0.098001711 0.37800658"
-         y="15.000001">to communicate</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="161.54309"
+         dx="0 0.50400877 -0.24267089 0 -0.44800782 -0.24267089 0.29867184 0.29867184 0 0 0 -0.4666748 -0.13066894 0.50400877"
+         y="266.87433">to communicate</tspan></text>
     <path
        id="path11"
        d="M 176.062,82.055 C 121.379,89.109 63.07,101.316 46.211,122 c -8.426,10.336 -7.996,19.328 0,30 10.707,14.289 26.789,23.156 43.82,28.598"
@@ -147,14 +168,15 @@
     <text
        id="text12"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,66.281251,177.59896)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,66.281251,177.59896)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan12"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 -0.21000366 0.19600342 0 0 -0.16800293 -0.3500061 -0.2240039"
          y="0">(Unlock)</tspan><tspan
          id="tspan13"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="-3.500005"
          dx="0 0.37800658 0.084001459 0 -0.2240039 0 -0.89601564 0 0 0.40600708"
          y="15.000001">t6 : Write</tspan></text>
@@ -171,14 +193,15 @@
     <text
        id="text14"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,193.61458,177.59896)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,193.61458,177.59896)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan14"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 -0.21000366 -0.29400513 -0.18200317 -0.33600587 -0.23800415"
          y="0">(Lock)</tspan><tspan
          id="tspan15"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="-12.000001"
          dx="0 0.37800658 0.084001459 0 -0.2240039 0 -0.89601564 0 0 0.40600708"
          y="15.000001">t2 : Write</tspan></text>
@@ -190,12 +213,14 @@
     <text
        id="text15"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,406.94792,355.59896)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="420.91589"
+       y="353.70505"><tspan
          id="tspan16"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0.15400268 0 -0.11200195 0 0 0 0 0 0 0.28000489 -0.18200317 0 0 -0.33600587"
-         y="0">Shared Resource</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="420.91589"
+         dx="0 0.2053369 0 -0.14933592 0 0 0 0 0 0 0.37333983 -0.24267089 0 0 -0.44800782"
+         y="353.70505">Shared Resource</tspan></text>
     <path
        id="path16"
        d="m 288.75,97.156 c 1.457,7.914 3.059,16.746 4.461,24.844 6.609,38.156 -4.414,51.934 14,86 6.25,11.566 15.949,21.965 25.691,30.477"
@@ -209,9 +234,10 @@
     <text
        id="text17"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,409.61458,256.93229)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,409.61458,256.93229)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan17"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 0.37800658 0.084001459 0 -0.2240039 0 -0.89601564 0 0 0.40600708"
          y="0">t5 : Write v</tspan></text>
@@ -223,12 +249,14 @@
     <text
        id="text18"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,750.94792,355.59896)"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.33333"
+       x="764.91589"
+       y="357.875"><tspan
          id="tspan18"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         x="0"
-         dx="0 0.15400268 0 -0.11200195 0 0 0 0 0 0 0.28000489 -0.18200317 0 0 -0.33600587"
-         y="0">Shared Resource</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
+         x="764.91589"
+         dx="0 0.2053369 0 -0.14933592 0 0 0 0 0 0 0.37333983 -0.24267089 0 0 -0.44800782"
+         y="357.875">Shared Resource</tspan></text>
     <path
        id="path19"
        d="m 557.902,104.113 c -11.699,28.461 -23.261,71.02 -6.691,103.887 6.394,12.688 17.336,23.133 28.828,31.344"
@@ -242,27 +270,30 @@
     <text
        id="text20"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,755.61458,246.93229)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,755.61458,246.93229)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan20"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 0.37800658 0.084001459 0 -0.2240039"
          y="0">t5 : </tspan></text>
     <text
        id="text21"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,794.28125,246.93229)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,794.28125,246.93229)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan21"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 -0.21000366 0.15400268 0 -0.084001459"
          y="0">(Swap)</tspan></text>
     <text
        id="text22"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,734.94792,265.59896)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,734.94792,265.59896)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan22"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 -0.89601564 0 0 0.39200684 0 0 0 0 0 0.36400634 -0.098001711 0.36400634 0 -0.28000489"
          y="0">Write private_v</tspan></text>
@@ -279,14 +310,15 @@
     <text
        id="text23"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,318.28125,177.59896)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,318.28125,177.59896)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan23"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 -0.21000366 -0.29400513 -0.18200317 -0.33600587 -0.23800415"
          y="0">(Lock)</tspan><tspan
          id="tspan24"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="-10.500001"
          dx="0 0.37800658 0.084001459 0 -0.2240039 0 0 0 -0.084001459"
          y="15.000001">t0 : Read</tspan></text>
@@ -303,9 +335,10 @@
     <text
        id="text25"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,528.28125,256.93229)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,528.28125,256.93229)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan25"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 0 0 0 0.36400634 0.098001711 0 -0.2240039 0 0 0 -0.098001711"
          y="0">   t3 : Read v</tspan></text>
@@ -322,9 +355,10 @@
     <text
        id="text27"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,892.28125,256.93229)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,892.28125,256.93229)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan27"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 0 0 0 0.36400634 0.098001711 0 -0.2240039 0 0 0 -0.098001711"
          y="0">   t0 : Read v</tspan></text>
@@ -341,9 +375,10 @@
     <text
        id="text29"
        xml:space="preserve"
-       transform="matrix(1.3333333,0,0,1.3333333,1026.9479,256.93229)"><tspan
+       transform="matrix(1.3333333,0,0,1.3333333,1026.9479,256.93229)"
+       style="-inkscape-font-specification:'Sans, Normal';font-family:Sans;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:12.0000003px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"><tspan
          id="tspan29"
-         style="font-variant:normal;font-weight:normal;font-size:14.0002px;font-family:'DejaVu Serif';writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="font-variant:normal;font-weight:normal;font-size:12.0000003px;font-family:Sans;writing-mode:lr-tb;fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none;-inkscape-font-specification:'Sans, Normal';font-style:normal;font-stretch:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
          x="0"
          dx="0 0 0 0 0.36400634 0.098001711 0 -0.2240039 0 0 0 -0.098001711"
          y="0">   t3 : Read v</tspan></text>
