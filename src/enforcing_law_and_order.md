@@ -1,11 +1,11 @@
 # Enforcing law and order
 
-Establishing order in multithreaded programs varies across different <small>CPU</small> architectures.
+Establishing order in multithreaded programs varies across different [cpu]{.smallcaps} architectures.
 For years, systems languages like C and C++ lacked built-in concurrency mechanisms,
 compelling developers to rely on assembly or compiler-specific extensions.
-This gap was bridged in 2011 when the <small>ISO</small> standards for both languages introduced synchronization tools.
+This gap was bridged in 2011 when the [iso]{.smallcaps} standards for both languages introduced synchronization tools.
 Provided these tools are used correctly,
-the compiler ensures that neither its optimization processes nor the <small>CPU</small> will perform reorderings that could lead to data races.[^1]
+the compiler ensures that neither its optimization processes nor the [cpu]{.smallcaps} will perform reorderings that could lead to data races.[^1]
 
 To ensure our earlier example functions as intended,
 the "ready" flag must utilize an *atomic type*.

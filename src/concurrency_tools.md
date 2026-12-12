@@ -1,10 +1,10 @@
 # Concurrency tools and synchronization mechanisms
 
-Atomic loads, stores, and <small>RMW</small> operations are the building blocks for every single concurrency tool.
+Atomic loads, stores, and [rmw]{.smallcaps} operations are the building blocks for every single concurrency tool.
 It is useful to split those tools into two camps:
 *blocking* and *lockless*.
 
-As mentioned in [Read-modify-write](./read-modify-write.html), multiple threads can use these blocking tools to communicate with others.
+As mentioned in [Read-modify-write](#read-modify-write), multiple threads can use these blocking tools to communicate with others.
 Furthermore, these blocking tools can even assist in synchronization between threads.
 The blocking mechanism is quite simple,
 because all threads need to do is block others in order to make their own progress.
@@ -25,7 +25,7 @@ Then the deadlock occurs.
 Therefore, we can see that deadlock occurs when different threads acquire locks in incompatible orders,
 leading to system immobilization as threads perpetually wait on each other.
 
-Additionally, in [Shared Resources](./shared_resources.html),
+Additionally, in [Shared Resources](#shared-resources),
 we can see another problem with the lock: its scalability is limited.
 
 After understanding the issue that blocking mechanisms are prone to,

@@ -1,4 +1,4 @@
-# Conclusion on lock-free programming
+## Conclusion on lock-free programming
 
 To conclude this section on lock-free programming,
 we can see that both blocking and lockless approaches have their place in software development.

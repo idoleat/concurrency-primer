@@ -4,11 +4,11 @@ Before we go, we should lay a common misconception surrounding the `volatile` ke
 Perhaps because of how it worked in older compilers and hardware,
 or due to its different meaning in languages like Java and C#,[^1]
 some believe that the keyword is useful for building concurrency tools.
-Except for one specific case (see [Atomic fusion](./atomic_fusion.html)), this is false.
+Except for one specific case (see [Atomic fusion](#atomic-fusion)), this is false.
 
 The purpose of `volatile` is to inform the compiler that a value can be changed by something besides the program we are executing.
-This is useful for memory-mapped <small>I/O</small> (<small>MMIO</small>),
-where hardware translates reads and writes to certain addresses into instructions for the devices connected to the <small>CPU</small>.
+This is useful for memory-mapped [i/o]{.smallcaps} ([mmio]{.smallcaps}),
+where hardware translates reads and writes to certain addresses into instructions for the devices connected to the [cpu]{.smallcaps}.
 (This is how most machines ultimately interact with the outside world.)
 `volatile` implies two guarantees:
 
@@ -34,7 +34,7 @@ where hardware translates reads and writes to certain addresses into instruction
 
     `*t = 2` is often considered a *dead store*,
     seemingly performing no function.
-    However, when `t` is directed at an <small>MMIO</small> register,
+    However, when `t` is directed at an [mmio]{.smallcaps} register,
     this assumption becomes unsafe.
     In such cases, each write operation could potentially influence the behavior of the associated hardware.
 

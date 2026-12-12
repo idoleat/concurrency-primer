@@ -1,10 +1,8 @@
-# Example
+## Example
 
 The following example code is a simplified implementation of a thread pool, which demonstrates the use of the C11 atomic library.
 
-```c
-{{#include ../../examples/rmw_example.c}}
-```
+!include ../../examples/rmw_example.c code=c
 
 Stdout of the program is:
 
