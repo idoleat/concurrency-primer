@@ -7,7 +7,7 @@
    width="1108"
    height="220"
    viewBox="0 0 1108 220"
-   sodipodi:docname="hw-seq-cst.pdf"
+   sodipodi:docname="hw-seq-cst.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -200,6 +200,13 @@
        margin="0"
        bleed="0" />
   </sodipodi:namedview>
+  <rect
+     style="fill:#ffffff;stroke-width:2.4378"
+     id="rect1"
+     width="1108"
+     height="220"
+     x="0"
+     y="0" />
   <g
      id="g1"
      inkscape:groupmode="layer"
@@ -356,7 +363,7 @@
        transform="translate(32.882089,7.5644351)"><tspan
          x="8.7832031"
          y="32.376983"
-         id="tspan3">Thread1</tspan></text>
+         id="tspan1">Thread1</tspan></text>
     <text
        xml:space="preserve"
        id="text44-2"
@@ -366,7 +373,7 @@
        y="0"><tspan
          x="15.716338"
          y="32.376983"
-         id="tspan4">Shared Memory</tspan></text>
+         id="tspan2">Shared Memory</tspan></text>
     <text
        xml:space="preserve"
        id="text44-5"
@@ -374,7 +381,7 @@
        transform="translate(261.88208,7.5644351)"><tspan
          x="8.7832031"
          y="32.376983"
-         id="tspan5">Thread2</tspan></text>
+         id="tspan3">Thread2</tspan></text>
     <text
        xml:space="preserve"
        id="text44-5-7"
@@ -382,7 +389,7 @@
        transform="translate(495.8018,7.5644351)"><tspan
          x="8.7832031"
          y="32.376983"
-         id="tspan6">Thread3</tspan></text>
+         id="tspan4">Thread3</tspan></text>
     <text
        xml:space="preserve"
        id="text44-5-7-6"
@@ -390,7 +397,7 @@
        transform="translate(719.88207,7.5644351)"><tspan
          x="8.7832031"
          y="32.376983"
-         id="tspan7">Thread4</tspan></text>
+         id="tspan5">Thread4</tspan></text>
     <text
        xml:space="preserve"
        id="text44-5-7-2"
@@ -398,7 +405,7 @@
        transform="translate(948.88207,7.5644351)"><tspan
          x="8.7832031"
          y="32.376983"
-         id="tspan8">Thread5</tspan></text>
+         id="tspan6">Thread5</tspan></text>
     <text
        xml:space="preserve"
        id="text45"
@@ -406,7 +413,7 @@
        transform="translate(-55.839185,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan9">W</tspan></text>
+         id="tspan7">W</tspan></text>
     <text
        xml:space="preserve"
        id="text45-2"
@@ -414,7 +421,7 @@
        transform="translate(66.278055,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan10">R</tspan></text>
+         id="tspan8">R</tspan></text>
     <text
        xml:space="preserve"
        id="text45-4"
@@ -422,7 +429,7 @@
        transform="translate(172.19662,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan11">W</tspan></text>
+         id="tspan9">W</tspan></text>
     <text
        xml:space="preserve"
        id="text45-2-0"
@@ -430,7 +437,7 @@
        transform="translate(294.31386,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan12">R</tspan></text>
+         id="tspan10">R</tspan></text>
     <text
        xml:space="preserve"
        id="text45-4-0"
@@ -438,7 +445,7 @@
        transform="translate(403.74572,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan13">W</tspan></text>
+         id="tspan11">W</tspan></text>
     <text
        xml:space="preserve"
        id="text45-2-0-1"
@@ -446,7 +453,7 @@
        transform="translate(525.86296,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan14">R</tspan></text>
+         id="tspan12">R</tspan></text>
     <text
        xml:space="preserve"
        id="text45-4-0-9"
@@ -454,7 +461,7 @@
        transform="translate(632.99494,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan15">W</tspan></text>
+         id="tspan13">W</tspan></text>
     <text
        xml:space="preserve"
        id="text45-2-0-1-7"
@@ -462,7 +469,7 @@
        transform="translate(755.11218,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan16">R</tspan></text>
+         id="tspan14">R</tspan></text>
     <text
        xml:space="preserve"
        id="text45-4-0-4"
@@ -470,7 +477,7 @@
        transform="translate(861.7356,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan17">W</tspan></text>
+         id="tspan15">W</tspan></text>
     <text
        xml:space="preserve"
        id="text45-2-0-1-78"
@@ -478,6 +485,6 @@
        transform="translate(983.85284,-1.7182911)"><tspan
          x="82.189453"
          y="108.7363"
-         id="tspan18">R</tspan></text>
+         id="tspan16">R</tspan></text>
   </g>
 </svg>
