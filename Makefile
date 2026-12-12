@@ -34,4 +34,31 @@ clean:
 distclean: clean
 	rm -f lstlangarm.sty
 
-.PHONY: all clean distclean
+.PHONY: all clean distclean weavon weavon-html weavon-epub weavon-pdf weavon-date weavon-clean
+
+weavon-date:
+	@mkdir -p .weavon-cache
+	@if [ -n "$$SOURCE_DATE_EPOCH" ]; then \
+		date -u -d "@$$SOURCE_DATE_EPOCH" "+%B %d, %Y" > .weavon-cache/release-date.md; \
+	else \
+		date "+%B %d, %Y" > .weavon-cache/release-date.md; \
+	fi
+
+weavon: weavon-date
+	weavon build --trust-config
+	python3 tools/inline-html-svg.py dist/index.html
+	python3 tools/number-html-toc.py dist/index.html
+
+weavon-html: weavon-date
+	weavon build --trust-config --target html
+	python3 tools/inline-html-svg.py dist/index.html
+	python3 tools/number-html-toc.py dist/index.html
+
+weavon-epub: weavon-date
+	weavon build --trust-config --target epub
+
+weavon-pdf: weavon-date
+	weavon build --trust-config --target pdf
+
+weavon-clean:
+	rm -rf dist .weavon-cache
