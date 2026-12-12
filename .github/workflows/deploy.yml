@@ -1,42 +1,123 @@
-name: Deploy mdbook
+name: Build and Release (Weavon)
+
 on:
   push:
     branches:
-      - mdbook0818
+      - weavon
+      - main
+  pull_request:
+    branches:
+      - weavon
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  deploy:
+  build:
+    name: Build HTML, EPUB, and PDF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Weavon
+        uses: weavon/weavon@v0.3.0
+
+      - name: Stamp release date
+        run: |
+          mkdir -p .weavon-cache
+          date -u "+%B %d, %Y" > .weavon-cache/release-date.md
+
+      - name: Build HTML, EPUB, and PDF with Weavon
+        run: weavon build --trust-config --verbose
+
+      - name: Inline SVG figures into HTML for selectable text
+        run: python3 tools/inline-html-svg.py dist/index.html
+
+      - name: Add section numbers to HTML sidebar TOC
+        run: python3 tools/number-html-toc.py dist/index.html
+
+      - name: Verify build outputs
+        run: |
+          test -s dist/index.html
+          test -s dist/search.json
+          test -s dist/concurrency-primer.pdf
+          test -s dist/concurrency-primer.epub
+          ls -lh dist/
+
+      - name: Stage GitHub Pages site
+        run: |
+          mkdir -p _site
+          cp dist/index.html dist/search.json _site/
+          if [ -d dist/images ]; then
+            cp -r dist/images _site/
+          fi
+
+      - name: Setup Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v4
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Upload PDF and EPUB artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: concurrency-primer-ebooks
+          path: |
+            dist/concurrency-primer.pdf
+            dist/concurrency-primer.epub
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy-pages:
+    name: Deploy HTML to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      contents: write  # To push a branch
-      pages: write  # To push to a GitHub Pages site
-      id-token: write # To update the deployment status
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Install latest mdbook
-        run: |
-          tag=$(curl 'https://api.github.com/repos/rust-lang/mdbook/releases/latest' | jq -r '.tag_name')
-          url="https://github.com/rust-lang/mdbook/releases/download/${tag}/mdbook-${tag}-x86_64-unknown-linux-gnu.tar.gz"
-          mkdir mdbook
-          curl -sSL $url | tar -xz --directory=./mdbook
-          echo `pwd`/mdbook >> $GITHUB_PATH
-      - name: Build Book
-        run: |
-          # This assumes your book is in the root of your repository.
-          # Just add a `cd` here if you need to change to another directory.
-          mdbook build
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: 'book'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    name: Publish PDF and EPUB release
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download PDF and EPUB artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: concurrency-primer-ebooks
+          path: release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: weavon-latest
+          target_commitish: ${{ github.sha }}
+          name: Latest Weavon build (PDF & EPUB)
+          prerelease: true
+          files: |
+            release-assets/concurrency-primer.pdf
+            release-assets/concurrency-primer.epub
+          body: |
+            Automatically built PDF and EPUB releases generated with Weavon from commit `${{ github.sha }}`.
