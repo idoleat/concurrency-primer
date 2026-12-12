@@ -3,27 +3,30 @@
 Different hardware architectures offer distinct *memory models*.
 For instance, x64 architecture[^1] is known to be *strongly-ordered*,
 generally ensuring a global sequence for loads and stores in most scenarios.
-Conversely, architectures like <small>ARM</small> are considered *weakly-ordered*,
-meaning one should not expect loads and stores to follow the program sequence without explicit instructions to the <small>CPU</small>.
+Conversely, architectures like [arm]{.smallcaps} are considered *weakly-ordered*,
+meaning one should not expect loads and stores to follow the program sequence without explicit instructions to the [cpu]{.smallcaps}.
 These instructions, known as *memory barriers*, are essential to prevent the reordering of these operations.
 
 It is helpful to see how atomic operations work in a weakly-ordered system,
 both to understand what's happening in hardware,
 and to see why the C and C++ concurrency models were designed as they were.[^2]
-Let's examine <small>ARM</small>, since it is both popular and straightforward.
+Let's examine [arm]{.smallcaps}, since it is both popular and straightforward.
 Consider the simplest atomic operations: loads and stores.
 Given some `atomic_int foo`,
 
-:::horizontal
+:::: {.columns .code-compare}
+::: {.column}
 ```c
 int getFoo()
 {
     return foo;
 }
 ```
-
-\\[\text{ } \xrightarrow{\textit{becomes}} \text{ }\\]
-
+:::
+::: {.column .becomes}
+$$\xrightarrow{\textit{becomes}}$$
+:::
+::: {.column}
 ```armasm
 getFoo:
   ldr r3, <&foo>
@@ -33,17 +36,21 @@ getFoo:
   bx lr
 ```
 :::
+::::
 
-:::horizontal
+:::: {.columns .code-compare}
+::: {.column}
 ```c
 void setFoo(int i)
 {
     foo = i;
 }
 ```
-
-\\[\text{ } \xrightarrow{\textit{becomes}} \text{ }\\]
-
+:::
+::: {.column .becomes}
+$$\xrightarrow{\textit{becomes}}$$
+:::
+::: {.column}
 ```armasm
 setFoo:
   ldr r3, <&foo>
@@ -53,6 +60,7 @@ setFoo:
   bx lr
 ```
 :::
+::::
 
 We load the address of our atomic variable into a scratch register (`r3`),
 place our load or store operation between memory barriers (`dmb`), and then proceed.

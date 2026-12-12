@@ -1,4 +1,4 @@
-# Memory consistency models
+## Memory consistency models
 
 Modern concurrent programs execute atop at least two layers that freely reorder memory operations:
 optimizing compilers transform the source program, and modern microprocessors retire loads and stores through pipelines, caches, speculation, and store buffers.
@@ -10,7 +10,7 @@ Memory consistency models operate at several levels.
 For example, a compiler may rearrange instructions while lowering C++ source into assembly, and the processor may further reorder the resulting machine instructions while they execute.
 The exact implementation details differ from one layer to another, but each layer must still preserve the outcomes promised by its memory model.
 
-## Sequential consistency (SC)
+### Sequential consistency (SC)
 
 In the 1970s, Leslie Lamport proposed the most widely cited memory consistency model, sequential consistency (SC), defined as follows:
 
@@ -40,21 +40,24 @@ y = 1;             r2 = x;
 If this program is sequentially consistent, then in the global interleaving Thread 1's operations must appear with `x = 1` before `y = 1`, and Thread 2's with `r1 = y` before `r2 = x`.
 Across the whole program, the following six interleavings are possible:
 
-:::horizontal
+:::: {.columns}
+::: {.column}
 ```text
 x = 1
 y = 1
         r1 = y(1)
         r2 = x(1)
 ```
-
+:::
+::: {.column}
 ```text
 x = 1
         r1 = y(0)
 y = 1
         r2 = x(1)
 ```
-
+:::
+::: {.column}
 ```text
 x = 1
         r1 = y(0)
@@ -62,22 +65,26 @@ x = 1
 y = 1
 ```
 :::
+::::
 
-:::horizontal
+:::: {.columns}
+::: {.column}
 ```text
         r1 = y(0)
 x = 1
 y = 1
         r2 = x(1)
 ```
-
+:::
+::: {.column}
 ```text
         r1 = y(0)
 x = 1
         r2 = x(1)
 y = 1
 ```
-
+:::
+::: {.column}
 ```text
         r1 = y(0)
         r2 = x(0)
@@ -85,6 +92,7 @@ x = 1
 y = 1
 ```
 :::
+::::
 
 > *Six possible executions of the message-passing litmus test under sequential consistency.*
 
@@ -92,23 +100,19 @@ None of these executions produce `r1 = 1` and `r2 = 0`.
 Sequential consistency therefore allows only `(r1, r2)` to be `(1, 1)`, `(0, 1)`, or `(0, 0)`.
 Software may rely on `(1, 0)` never occurring, while hardware remains free to optimize as long as it preserves that guarantee.
 
-<a id="hw-seq-cst"></a>
-{{#include ../../images/hw-seq-cst.svg}}
-> *A simple model of sequentially consistent hardware.*
+![A simple model of sequentially consistent hardware.](../../images/hw-seq-cst.svg){#fig:hw-seq-cst}
 
-[The figure above](#hw-seq-cst) sketches one intuitive implementation: each thread accesses a single shared memory, and that memory processes one read or write at a time.
+@Fig:hw-seq-cst sketches one intuitive implementation: each thread accesses a single shared memory, and that memory processes one read or write at a time.
 Real machines are more complicated than that.
 They may include private caches, queues, and multiple banks, but they still qualify as sequentially consistent if the externally visible behavior matches the same abstract model.
 
-## Total store order (TSO)
+### Total store order (TSO)
 
 Although sequential consistency is often treated as the gold standard for reasoning about multi-threaded programs, it leaves limited room for performance optimization.
 Modern processors therefore tend to implement weaker models.
 For example, x86 processors are usually described using the total store order (TSO) model, which can be approximated by the following picture:
 
-<a id="hw-tso"></a>
-{{#include ../../images/hw-tso.svg}}
-> *A simplified model of x86-TSO hardware.*
+![A simplified model of x86-TSO hardware.](../../images/hw-tso.svg){#fig:hw-tso}
 
 Under TSO, all processors can read from a single shared memory, but each processor first places its own writes into a per-core write queue, often called a store buffer.
 
@@ -157,13 +161,11 @@ If Thread 3 observes `r1 = 1` and `r2 = 0`, then in the single global store orde
 If Thread 4 also observes `r3 = 1`, that same global order forces `r4` to see `x = 1` as well, so `r4` can only be `1`.
 Under TSO, all threads agree on the order in which committed writes become visible, which rules out the disagreement that IRIW would require.
 
-## Relaxed memory models
+### Relaxed memory models
 
-<a id="hw-relaxed"></a>
-{{#include ../../images/hw-relaxed.svg}}
-> *A simplified relaxed model resembling <small>ARM</small> hardware.*
+![A simplified relaxed model resembling [arm]{.smallcaps} hardware.](../../images/hw-relaxed.svg){#fig:hw-relaxed}
 
-[The figure above](#hw-relaxed) sketches a more relaxed model similar to that used by modern <small>ARM</small> processors.
+@Fig:hw-relaxed sketches a more relaxed model similar to that used by modern [arm]{.smallcaps} processors.
 Each core can read and write through its own local structures, and writes may propagate to other cores in different orders.
 Reads may also be delayed or speculated until their values are needed.
 This gives the hardware substantially more freedom than either SC or TSO.
@@ -172,7 +174,7 @@ One property still remains essential: accesses to the same memory location must 
 All threads must eventually agree on the order in which writes to a single address become visible.
 Without coherence, even simple shared-state programs would be almost impossible to reason about.
 
-The following coherence litmus test is therefore disallowed not only on <small>ARM</small>, but also on x86-TSO and under sequential consistency:
+The following coherence litmus test is therefore disallowed not only on [arm]{.smallcaps}, but also on x86-TSO and under sequential consistency:
 
 ```c
 // Litmus Test: Coherence
@@ -187,4 +189,4 @@ No execution may produce `r1 = 1`, `r2 = 2`, `r3 = 2`, and `r4 = 1`, because tha
 
 Litmus tests like these are commonly checked with tools rather than by hand.
 The [`diy`](https://diy.inria.fr/) and [`herd7`](https://github.com/herd/herdtools7) tools let you describe a small concurrent program, choose an architecture or language memory model, and enumerate the outcomes that are allowed.
-That workflow is especially useful when validating whether a surprising execution is genuinely permitted by <small>ARM</small>, x86-TSO, or the C++ memory model.
+That workflow is especially useful when validating whether a surprising execution is genuinely permitted by [arm]{.smallcaps}, x86-TSO, or the C++ memory model.

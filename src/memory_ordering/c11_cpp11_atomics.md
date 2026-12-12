@@ -1,10 +1,10 @@
-# C11/C++11 atomics
+## C11/C++11 atomics
 
-By default, all atomic operations, including loads, stores, and various forms of <small>RMW</small>,
+By default, all atomic operations, including loads, stores, and various forms of [rmw]{.smallcaps},
 are considered sequentially consistent.
 However, this is just one among many possible orderings.
 We will explore each of these orderings in detail.
-A comprehensive list, as well as the corresponding enumerations used by the C and C++ <small>API</small>, can be found here:
+A comprehensive list, as well as the corresponding enumerations used by the C and C++ [api]{.smallcaps}, can be found here:
 -   Sequentially Consistent (`memory_order_seq_cst`)
 -   Acquire (`memory_order_acquire`)
 -   Release (`memory_order_release`)
@@ -33,7 +33,7 @@ Non-sequentially consistent loads and stores also use member functions of `std::
 int i = foo.load(memory_order_acquire);
 ```
 
-Compare-and-swap operations are a bit odd in that they have *two* orderings: one for when the <small>CAS</small> succeeds, and one for when it fails:
+Compare-and-swap operations are a bit odd in that they have *two* orderings: one for when the [cas]{.smallcaps} succeeds, and one for when it fails:
 
 ```cpp
 while (!foo.compare_exchange_weak(
@@ -48,16 +48,16 @@ let's look at what these orderings are and how we can use them.
 As it turns out, almost all of the examples we have seen so far do not actually need sequentially consistent operations.
 
 [^1]: In C, separate functions are defined for cases where specifying an ordering is necessary.
-    `exchange()` becomes `exchange_explicit()`, a <small>CAS</small>
+    `exchange()` becomes `exchange_explicit()`, a [cas]{.smallcaps}
     becomes `compare_exchange_strong_explicit()`, and so on.
 
-## Acquire and release
+### Acquire and release
 
-We have just examined the acquire and release operations in the context of the lock example from [Do we always need sequentially consistent operations?](../do_we_always_need_seq-cst.html).
+We have just examined the acquire and release operations in the context of the lock example from [Do we always need sequentially consistent operations?](#do-we-always-need-sequentially-consistent-operations).
 You can think of them as "one-way" barriers: an acquire operation permits other reads and writes to move past it,
-but only in a \\(before \to after\\) direction.
-A release works the opposite manner, allowing actions to move in an \\(after \to before\\) direction.
-On <small>ARM</small> and other weakly-ordered architectures, this enables us to eliminate one of the memory barriers in each operation,
+but only in a $before \to after$ direction.
+A release works the opposite manner, allowing actions to move in an $after \to before$ direction.
+On [arm]{.smallcaps} and other weakly-ordered architectures, this enables us to eliminate one of the memory barriers in each operation,
 such that
 
 ```cpp
@@ -74,7 +74,8 @@ void releaseFoo(int i)
 
 become:
 
-:::horizontal
+:::: {.columns}
+::: {.column}
 ```armasm
 acquireFoo:
   ldr r3, <&foo>
@@ -82,7 +83,8 @@ acquireFoo:
   dmb
   bx lr
 ```
-
+:::
+::: {.column}
 ```armasm
 releaseFoo:
   ldr r3, <&foo>
@@ -91,13 +93,14 @@ releaseFoo:
   bx lr
 ```
 :::
+::::
 
-Together, these provide \\(writer \to reader\\) synchronization:
+Together, these provide $writer \to reader$ synchronization:
 if thread *W* stores a value with release semantics,
 and thread *R* loads that value with acquire semantics,
 then all writes made by *W* before its store-release are observable to *R* after its load-acquire.
 If this sounds familiar, it is exactly what we were trying to achieve in
-[Background](../background.html) and [Enforcing law and order](../enforcing_law_and_order.html):
+[Background](#background) and [Enforcing law and order](#enforcing-law-and-order):
 
 ```cpp
 int v;
@@ -118,13 +121,13 @@ void threadB()
 }
 ```
 
-## Relaxed
+### Relaxed
 
 Relaxed atomic operations are useful for variables shared between threads where *no specific order* of operations is needed.
 Although it may seem like a niche requirement, such scenarios are quite common.
 
 Relaxed operations are beneficial for managing flags shared between threads.
-For example, a worker thread in thread pool in [Read-modify-write](../read-modify-write.html) might continuously run until it receives a cancelled signal:
+For example, a worker thread in thread pool in [Read-modify-write](#read-modify-write) might continuously run until it receives a cancelled signal:
 
 ```c
 while (1) {
@@ -164,21 +167,21 @@ Everything the employer wrote beforehand, including the links it rewrote on jobs
 It is the whole reason the worker may then walk the queue at all,
 and it holds only for as long as the employer confines its edits to a pool that is idle.
 
-Finally, relaxed loads are commonly used with <small>CAS</small> loops,
+Finally, relaxed loads are commonly used with [cas]{.smallcaps} loops,
 where a failed comparison means nothing more than "try again"
 and no order needs enforcing until we have successfully modified our value.
 The loop above is not one of those cases, which is why both of the reads it makes on `head->prev` are acquires:
 it follows the pointer it reads, taking `job->prev` to compute the next candidate and dereferencing the job once the claim succeeds.
-A release on the successful <small>CAS</small> only keeps the claiming thread's own earlier work from drifting past it;
+A release on the successful [cas]{.smallcaps} only keeps the claiming thread's own earlier work from drifting past it;
 it constrains nothing that comes afterwards,
 so it cannot make the employer's writes visible to the reads that follow the claim.
 That has to come from the reading side, and there are two reads here, both of which need it:
 the initial load, and the reload that a failed compare-exchange performs, which is why the failure order is an acquire rather than relaxed.
-A <small>CAS</small> loop that only re-reads a value it never follows can leave every load relaxed.
+A [cas]{.smallcaps} loop that only re-reads a value it never follows can leave every load relaxed.
 
-## Acquire-Release
+### Acquire-Release
 
-`memory_order_acq_rel` is used with atomic <small>RMW</small> operations that need to both load-acquire *and* store-release a value.
+`memory_order_acq_rel` is used with atomic [rmw]{.smallcaps} operations that need to both load-acquire *and* store-release a value.
 A typical example involves thread-safe reference counting,
 like in C++'s `shared_ptr`:
 
@@ -225,7 +228,7 @@ Boehm goes on to say,
     Standalone barriers are outside the scope of this paper,
     since they are almost always pessimal compared to a combined load-acquire or store-release.
 
-## Consume
+### Consume
 
 Last but not least, we introduce `memory_order_consume`.
 Imagine a situation where data changes rarely but is frequently read by many threads.
@@ -269,7 +272,7 @@ if (p != nullptr) {
 }
 ```
 
-and an <small>ARM</small> compiler could emit:
+and an [arm]{.smallcaps} compiler could emit:
 
 ```armasm
   ldr r3, &peripherals
@@ -287,12 +290,12 @@ Figuring out what constitutes a "dependency" between expressions is not as trivi
 so all compilers currently convert consume operations to acquires.
 
 [^3]: Even the experts in
-    the <small>ISO</small> committee's concurrency study group, <small>SG</small>1,
+    the [iso]{.smallcaps} committee's concurrency study group, [sg]{.smallcaps}1,
     came away with different understandings.
     See
-    [<small>N</small>4036](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4036.pdf)
+    [[n]{.smallcaps}4036](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n4036.pdf)
     for the gory details.
     Proposed solutions are explored in
-    [<small>P</small>0190<small>R</small>3](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0190r3.pdf)
+    [[p]{.smallcaps}0190[r]{.smallcaps}3](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0190r3.pdf)
     and
-    [<small>P</small>0462<small>R</small>1](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0462r1.pdf).
+    [[p]{.smallcaps}0462[r]{.smallcaps}1](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0462r1.pdf).

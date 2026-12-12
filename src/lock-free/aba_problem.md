@@ -1,4 +1,4 @@
-# ABA problem
+## ABA problem
 
 CAS has been introduced as one of the read-modify-write operations.
 However, the target object not changing does not necessarily mean that no other threads modified it halfway through.
@@ -7,9 +7,7 @@ In this case, the target object has indeed been modified, yet the operation appe
 We call this *ABA problem*.
 Consider the following scenario,
 
-```c
-{{#include ../../examples/simple_aba_example.c}}
-```
+!include ../../examples/simple_aba_example.c code=c
 
 The execution result would be:
 
@@ -27,11 +25,11 @@ The two flags pin the interleaving down rather than leaving it to the scheduler:
 since B finishing first would leave nothing for A to be misled about,
 and `b_done` holds A back until B has changed `v` and changed it back.
 In a real-world scenario, instead of this handshake, thread A could be paused by a context switch to another task, including preemption by a higher-priority task.
-This example seems harmless, but things can get nasty when atomic <small>RMW</small> operations are used in more complex data structures.
+This example seems harmless, but things can get nasty when atomic [rmw]{.smallcaps} operations are used in more complex data structures.
 
 In a broader context, the ABA problem occurs when changes occur between loading and comparing, but the comparing mechanism is unable to identify that the state of the target object is not the latest, yielding a false positive result.
 
-Returning to the thread pool example in [Read-modify-write](../read-modify-write.html), it contains the ABA problem as well.
+Returning to the thread pool example in [Read-modify-write](#read-modify-write), it contains the ABA problem as well.
 In the `worker` function, we have a thread trying to claim the job.
 
 ```c
@@ -66,7 +64,7 @@ Thus, the atomicity provided by CAS is not guaranteed.
 The general concept of solving this problem involves adding more information to make different states distinguishable, and then deciding whether to act on the old state or retry with the new state.
 If acting on the old state is chosen, then safe memory reclamation should be considered as memory may have already been freed by other threads.
 More aggressively, one might consider a programming paradigm where each operation on the target object has no side effects that modify it.
-In a later section, we will introduce a different way of implementing atomic <small>RMW</small> operations using LL/SC instructions. The exclusive status provided by LL/SC instructions avoids the pitfall introduced by comparison.
+In a later section, we will introduce a different way of implementing atomic [rmw]{.smallcaps} operations using LL/SC instructions. The exclusive status provided by LL/SC instructions avoids the pitfall introduced by comparison.
 
 To make different states distinguishable, a common solution is to increment a version number each time the target object is changed.
 Bundling the target object and version into a comparison ensures that each change marks a distinguishable result.
@@ -78,18 +76,16 @@ This requires the compare-and-swap instruction to be capable of comparing a wide
 Sometimes, this is referred to as *double-width compare-and-swap*.
 On x86-64 processors, atomic instructions that load or store more than one CPU word require additional hardware support.
 You can use `grep cx16 /proc/cpuinfo` to check if the processor supports 16-byte compare-and-swap.
-For hardware that does not support the desired size, software implementations that may involve locks are used instead, as mentioned in [Arbitrarily-sized "atomic" types](../Arbitrarily-sized_atomic_types.html).
+For hardware that does not support the desired size, software implementations that may involve locks are used instead, as mentioned in [Arbitrarily-sized "atomic" types](#arbitrarily-sized-atomic-types).
 Returning to the example, the ABA problem in the following code is fixed by using a version number that increments each time a job is added to the empty queue. On x86-64, add the compiler flag `-mcx16` to enable 16-byte compare-and-swap in the `worker` function.[^1]
 
-```c
-{{#include ../../examples/rmw_example_aba.c}}
-```
+!include ../../examples/rmw_example_aba.c code=c
 
 Notice that, in the `struct idle_job`, a union is used for type punning, which bundles the pointer and version number for compare-and-swap.
 Directly casting a job pointer to a pointer that points to a 16-byte object is undefined behavior (due to having different alignment); type punning is used instead.
 By using this technique, `struct idle_job` can still be accessed normally in other places, minimizing code modification.
 Compiler optimizations are conservative on type punning, but it is acceptable for atomic operations.
-See [Atomic fusion](../atomic_fusion.html).
+See [Atomic fusion](#atomic-fusion).
 Another way to prevent the ABA problem in the example is to use safe memory reclamation mechanisms.
 Unlike the previously mentioned approach of acting on the old state, the address of a job is not freed until no thread is using it.
 This prevents the memory allocator or memory pool from reusing the address and causing problems.

@@ -1,4 +1,4 @@
-# <small>HC SVNT DRACONES</small>
+## [Hc svnt dracones]{.smallcaps}
 
 Non-sequentially consistent orderings have many subtleties,
 and a slight mistake can cause elusive Heisenbugs that only happen sometimes,

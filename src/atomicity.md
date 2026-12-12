@@ -18,13 +18,11 @@ If reads and writes to the counter are atomic, however, our problem disappears.
 We can see that, compared to the difficulties of establishing the right order,
 atomicity is fairly straightforward:
 just make sure that any variables used for thread synchronization
-are no larger than the <small>CPU</small> word size.
+are no larger than the [cpu]{.smallcaps} word size.
 
-<a id="fig:atomicity"></a>
-{{#include ../images/atomicity.svg}}
-> *A flowchart depicting how two concurrent programs communicate and coordinate through a shared resource to achieve a goal, accessing the shared resource.*
+![A flowchart depicting how two concurrent programs communicate and coordinate through a shared resource to achieve a goal, accessing the shared resource.](../images/atomicity.svg){#fig:atomicity}
 
-Summary of concepts from the first three sections, as shown in [the figure](#fig:atomicity).
-In [Background](./background.html), we observe the importance of maintaining the correct order of operations: \\(t3 \to t4 \to t5 \to t6 \to t7\\), so that two concurrent programs can function as expected.
-In [Enforcing law and order](./enforcing_law_and_order.html), we see how two concurrent programs communicate to guarantee the order of operations: \\(t5 \to t6\\).
-In *Atomicity*, we understand that certain operations must be treated as a single atomic step to ensure the order of operations: \\(t3 \to t4 \to t5\\) and the order of operations: \\(t6 \to t7\\).
+Summary of concepts from the first three sections, as shown in @fig:atomicity.
+In [Background](#background), we observe the importance of maintaining the correct order of operations: $t3 \to t4 \to t5 \to t6 \to t7$, so that two concurrent programs can function as expected.
+In [Enforcing law and order](#enforcing-law-and-order), we see how two concurrent programs communicate to guarantee the order of operations: $t5 \to t6$.
+In *Atomicity*, we understand that certain operations must be treated as a single atomic step to ensure the order of operations: $t3 \to t4 \to t5$ and the order of operations: $t6 \to t7$.

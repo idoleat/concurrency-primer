@@ -36,6 +36,6 @@ macros for this exact purpose.[^2]
     <https://stackoverflow.com/a/14983432>.
 
 [^2]: See
-    [<small>N</small>4374](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4374.html)
+    [[n]{.smallcaps}4374](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4374.html)
     and the kernel's
     [`rwonce.h`](https://elixir.bootlin.com/linux/latest/source/include/asm-generic/rwonce.h) for details.

@@ -1,7 +1,7 @@
 # Background
 
 Modern computers execute multiple instruction streams concurrently.
-On single-core systems, these streams alternate, sharing the <small>CPU</small> in brief time slices.
+On single-core systems, these streams alternate, sharing the [cpu]{.smallcaps} in brief time slices.
 Multi-core systems, however, allow several streams to run in parallel.
 These streams are known by various names such as processes, threads, tasks,
 interrupt service routines (ISR), among others, yet many of the same principles govern them all.
@@ -37,7 +37,7 @@ void threadB()
 ```
 
 We must ensure that other threads only observe *A*'s write to `v_ready` *after A's* write to `v`.
-If another thread can "see" `v_ready` becoming true before observing `v` becoming \\(42\\),
+If another thread can "see" `v_ready` becoming true before observing `v` becoming $42$,
 this simple scheme will not work correctly.
 
 One might assume it is straightforward to ensure this order,
@@ -51,49 +51,41 @@ Furthermore, calculations might be performed speculatively ahead of a branch dec
 
 Even without compiler alterations,
 we would face challenges because our hardware complicates matters further!
-Modern <small>CPU</small>s operate in a fashion far more complex than what traditional pipelined methods,
-like those depicted in [the figure](#fig:pipeline), suggest.
+Modern [cpu]{.smallcaps}s operate in a fashion far more complex than what traditional pipelined methods,
+like those depicted in @fig:pipeline, suggest.
 They are equipped with multiple data paths tailored for various instruction types and schedulers that reorder and direct instructions through these paths.
 
-<a id="fig:pipeline"></a>
-{{#include ../images/pipeline.svg}}
-> *A traditional five-stage <small>CPU</small> pipeline with fetch, decode, execute, memory access, and write-back stages.
-> Modern designs are much more complicated, often reordering instructions on the fly.*
+![A traditional five-stage [cpu]{.smallcaps} pipeline with fetch, decode, execute, memory access, and write-back stages. Modern designs are much more complicated, often reordering instructions on the fly.](../images/pipeline.svg){#fig:pipeline}
 
 It is quite common to form oversimplified views about memory operations.
-Picturing a multi-core processor setup might lead us to envision a model similar to [the figure](#fig:ideal-machine),
+Picturing a multi-core processor setup might lead us to envision a model similar to @fig:ideal-machine,
 wherein each core alternately accesses and manipulates the system's memory.
 
-<a id="fig:ideal-machine"></a>
-{{#include ../images/ideal-machine.svg}}
-> *An idealized multi-core processor where cores
-> take turns accessing a single shared set of memory.*
+![An idealized multi-core processor where cores take turns accessing a single shared set of memory.](../images/ideal-machine.svg){#fig:ideal-machine}
 
 The reality is far from straightforward.
 Although processor speeds have surged exponentially in recent decades,
-<small>RAM</small> has struggled to match pace,
+[ram]{.smallcaps} has struggled to match pace,
 leading to a significant gap between the execution time of an instruction and the time required to fetch its data from memory.
-To mitigate this, hardware designers have incorporated increasingly complex hierarchical caches directly onto the <small>CPU</small> die.
+To mitigate this, hardware designers have incorporated increasingly complex hierarchical caches directly onto the [cpu]{.smallcaps} die.
 Additionally, each core often features a *store buffer* to manage pending writes while allowing further instructions to proceed.
 Ensuring this memory system remains *coherent*,
 thus allowing writes made by one core to be observable by others even when utilizing different caches,
 presents a significant challenge.
 
-<a id="fig:dunnington"></a>
-{{#include ../images/mp-cache.svg}}
-> *A common memory hierarchy for modern multi-core processors*
+![A common memory hierarchy for modern multi-core processors](../images/mp-cache.svg){#fig:dunnington}
 
-The myriad complexities within multithreaded programs on multi-core <small>CPU</small>s lead to a lack of a uniform concept of "now".
+The myriad complexities within multithreaded programs on multi-core [cpu]{.smallcaps}s lead to a lack of a uniform concept of "now".
 Establishing some semblance of order among threads requires a concerted effort involving the hardware,
 compiler, programming language, and your application.
 Let's delve into our options and the tools necessary for this endeavor.
 
-[^1]: Most <small>CPU</small> architectures execute segments of multiple instructions concurrently to improve throughput (refer to [the figure](#fig:pipeline)).
+[^1]: Most [cpu]{.smallcaps} architectures execute segments of multiple instructions concurrently to improve throughput (refer to @fig:pipeline).
     A stall, or suspension of forward progress, occurs when an instruction awaits the outcome of a preceding one in the pipeline until the necessary result becomes available.
 
-[^2]: <small>RAM</small> accesses data not byte by byte, but in larger units known as *cache lines*.
+[^2]: [Ram]{.smallcaps} accesses data not byte by byte, but in larger units known as *cache lines*.
     Grouping frequently used variables on the same cache line means they are processed together,
-    significantly boosting performance. However, as discussed in [Shared Resources](./shared_resources.html),
+    significantly boosting performance. However, as discussed in [Shared Resources](#shared-resources),
     this strategy can lead to complications when cache lines are shared across cores.
 
 [^3]: Profile-guided optimization (PGO) often employs this strategy.

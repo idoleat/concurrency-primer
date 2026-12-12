@@ -1,14 +1,14 @@
 # Do we always need sequentially consistent operations?
 
 All of our examples so far have been sequentially consistent to prevent reorderings that break our code.
-We have also seen how weakly-ordered architectures like <small>ARM</small> use memory barriers to create sequential consistency.
+We have also seen how weakly-ordered architectures like [arm]{.smallcaps} use memory barriers to create sequential consistency.
 But as you might expect,
 these barriers can have a noticeable impact on performance.
 After all,
 they inhibit optimizations that your compiler and hardware would otherwise make.
 
 What if we could avoid some of this slowdown?
-Consider a simple case like the spinlock from [Test and set](./read-modify-write/test_and_set.html#spinlock).
+Consider a simple case like the spinlock from [Test and set](#spinlock).
 Between the `lock()` and `unlock()` calls,
 we have a *critical section* where we can safely modify shared state protected by the lock.
 Outside this critical section,

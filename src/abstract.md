@@ -1,9 +1,10 @@
-{{#title Concurrency Primer}}
-# Concurrency Primer <small><small><small>[^title]</small></small></small>
-Matt Kline and Ching-Chun (Jim) Huang  
-<!--AddTimeHere-->
+# Concurrency Primer[^title] {.unnumbered}
 
-# Abstract
+Matt Kline and Ching-Chun (Jim) Huang
+
+!include ../.weavon-cache/release-date.md
+
+# Abstract {.unnumbered}
 System programmers are acquainted with tools such as mutexes, semaphores, and condition variables.
 However, the question remains: how do these tools work, and how do we write concurrent code in their absence?
 For example, when working in an embedded environment beneath the operating system,
