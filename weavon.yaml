@@ -1,0 +1,63 @@
+title: "Concurrency Primer"
+author:
+  - "Matt Kline"
+  - "Ching-Chun (Jim) Huang"
+from: markdown+x_include+x_crossref
+number-sections: true
+metadata:
+  lang: en
+chapters:
+  - src/abstract.md
+  - src/background.md
+  - src/enforcing_law_and_order.md
+  - src/atomicity.md
+  - src/Arbitrarily-sized_atomic_types.md
+  - src/read-modify-write.md
+  - src/read-modify-write/exchange.md
+  - src/read-modify-write/test_and_set.md
+  - src/read-modify-write/fetch_and.md
+  - src/read-modify-write/compare_and_swap.md
+  - src/read-modify-write/example.md
+  - src/read-modify-write/further_improvements.md
+  - src/shared_resources.md
+  - src/concurrency_tools.md
+  - src/lock-free.md
+  - src/lock-free/type_of_progress.md
+  - src/lock-free/spmc_lock-based.md
+  - src/lock-free/spmc_lock-based_and_lock-free.md
+  - src/lock-free/spmc_fully_lock-free.md
+  - src/lock-free/spmc_fully_lock-free_with_cas.md
+  - src/lock-free/conclusion.md
+  - src/lock-free/aba_problem.md
+  - src/seq_cst_on_weakly_ordered_hw.md
+  - src/rmw_with_ll-sc.md
+  - src/rmw_with_ll-sc/spurious_ll-sc_failures.md
+  - src/do_we_always_need_seq-cst.md
+  - src/memory_orderings.md
+  - src/memory_ordering/memory_consistency_models.md
+  - src/memory_ordering/c11_cpp11_atomics.md
+  - src/memory_ordering/hc_svnt_dracones.md
+  - src/hardware_convergence.md
+  - src/volatile.md
+  - src/atomic_fusion.md
+  - src/takeaways.md
+  - src/additional_resources.md
+  - src/contributing.md
+targets:
+  html:
+    output-file: index.html
+    toc: true
+    search: true
+    css:
+      - styles/book.css
+  epub:
+    output-file: concurrency-primer.epub
+    toc: true
+    css:
+      - styles/epub.css
+  pdf:
+    output-file: concurrency-primer.pdf
+    toc: true
+    preset: book
+    css:
+      - styles/pdf.css

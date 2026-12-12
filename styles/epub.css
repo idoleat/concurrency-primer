@@ -1,0 +1,41 @@
+span.smallcaps {
+  font-variant: small-caps;
+}
+
+figure {
+  margin: 1.25em 0;
+  text-align: center;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.4em;
+  font-size: 0.9em;
+  font-style: italic;
+  text-align: left;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  align-items: flex-start;
+}
+
+.columns.code-compare {
+  align-items: center;
+}
+
+.column {
+  flex: 1 1 14em;
+  min-width: 0;
+}
+
+.column.becomes {
+  flex: 1 1 auto;
+  text-align: center;
+}

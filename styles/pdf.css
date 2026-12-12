@@ -1,0 +1,42 @@
+.columns {
+  display: flex;
+  gap: 12pt;
+  align-items: flex-start;
+}
+
+.columns.code-compare {
+  align-items: center;
+}
+
+.column {
+  flex: 1;
+}
+
+.column.becomes {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+figure,
+pre {
+  break-inside: avoid;
+}
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm; /* (top right bottom left) */
+}
+
+
+body {
+  font-size: 10pt;
+  /* line-height: 1.45; */
+}
+
+code {
+  font-size: 8pt;
+}
+
+pre, pre code {
+  font-size: 8pt;
+}
