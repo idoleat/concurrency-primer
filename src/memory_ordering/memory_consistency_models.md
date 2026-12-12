@@ -93,7 +93,7 @@ Sequential consistency therefore allows only `(r1, r2)` to be `(1, 1)`, `(0, 1)`
 Software may rely on `(1, 0)` never occurring, while hardware remains free to optimize as long as it preserves that guarantee.
 
 <a id="hw-seq-cst"></a>
-![hw-seq-cst image](../../images/hw-seq-cst.png)
+{{#include ../../images/hw-seq-cst.svg}}
 > *A simple model of sequentially consistent hardware.*
 
 [The figure above](#hw-seq-cst) sketches one intuitive implementation: each thread accesses a single shared memory, and that memory processes one read or write at a time.
@@ -107,7 +107,7 @@ Modern processors therefore tend to implement weaker models.
 For example, x86 processors are usually described using the total store order (TSO) model, which can be approximated by the following picture:
 
 <a id="hw-tso"></a>
-![hw-tso image](../../images/hw-tso.png)
+{{#include ../../images/hw-tso.svg}}
 > *A simplified model of x86-TSO hardware.*
 
 Under TSO, all processors can read from a single shared memory, but each processor first places its own writes into a per-core write queue, often called a store buffer.
@@ -160,7 +160,7 @@ Under TSO, all threads agree on the order in which committed writes become visib
 ## Relaxed memory models
 
 <a id="hw-relaxed"></a>
-![hw-relaxed](../../images/hw-relaxed.png)
+{{#include ../../images/hw-relaxed.svg}}
 > *A simplified relaxed model resembling <small>ARM</small> hardware.*
 
 [The figure above](#hw-relaxed) sketches a more relaxed model similar to that used by modern <small>ARM</small> processors.
