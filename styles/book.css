@@ -68,3 +68,8 @@ pre, p code {
     padding: 2.5rem 4rem 4rem;
   }
 }
+
+.header-section-number {
+  color: var(--muted);
+  margin-inline-end: 0.25rem;
+}
