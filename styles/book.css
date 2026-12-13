@@ -2,11 +2,6 @@ span.smallcaps {
   font-variant: small-caps;
 }
 
-.toc-section-number {
-  color: var(--muted);
-  margin-inline-end: 0.25rem;
-}
-
 figure {
   margin: 1.5rem 0;
   text-align: center;

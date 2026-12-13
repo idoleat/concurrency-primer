@@ -45,20 +45,18 @@ weavon-date:
 	fi
 
 weavon: weavon-date
-	weavon build --trust-config
+	weavon build --config weavon.yaml
 	python3 tools/inline-html-svg.py dist/index.html
-	python3 tools/number-html-toc.py dist/index.html
 
 weavon-html: weavon-date
-	weavon build --trust-config --target html
+	weavon build --config weavon.yaml --target html
 	python3 tools/inline-html-svg.py dist/index.html
-	python3 tools/number-html-toc.py dist/index.html
 
 weavon-epub: weavon-date
-	weavon build --trust-config --target epub
+	weavon build --config weavon.yaml --target epub
 
 weavon-pdf: weavon-date
-	weavon build --trust-config --target pdf
+	weavon build --config weavon.yaml --target pdf
 
 weavon-clean:
 	rm -rf dist .weavon-cache
