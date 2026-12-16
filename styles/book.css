@@ -73,3 +73,52 @@ pre, p code {
   color: var(--muted);
   margin-inline-end: 0.25rem;
 }
+
+.toc-details > summary {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The <details> only acts as a toggle on mobile. On wider screens it stays
+ * open (tools/toc-details.py keeps it in sync) and the summary is hidden,
+ * so the sidebar looks like a plain sidebar. */
+@media not all and (max-width: 800px) {
+  .toc-details > summary {
+    display: none;
+  }
+}
+
+/* Weavon's built-in mobile rule turns the sidebar into a static, full-length
+ * list above the book. Keep it as a sticky top bar instead, with the whole
+ * sidebar collapsed behind the <details> summary. */
+@media (max-width: 800px) {
+  body {
+    /* 1fr alone is minmax(auto, 1fr): wide <pre> and <svg> would stretch
+     * the column past the viewport and make the page load zoomed in. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  aside.sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: auto;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 0.6rem 1rem;
+  }
+
+  .toc-details:not([open]) > summary {
+    margin-bottom: 0;
+  }
+
+  main.content {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  /* Keep anchor targets clear of the sticky bar. */
+  main.content [id] {
+    scroll-margin-top: 3.5rem;
+  }
+}

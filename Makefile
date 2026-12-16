@@ -47,10 +47,12 @@ weavon-date:
 weavon: weavon-date
 	weavon build --config weavon.yaml
 	python3 tools/inline-html-svg.py dist/index.html
+	python3 tools/toc-details.py dist/index.html
 
 weavon-html: weavon-date
 	weavon build --config weavon.yaml --target html
 	python3 tools/inline-html-svg.py dist/index.html
+	python3 tools/toc-details.py dist/index.html
 
 weavon-epub: weavon-date
 	weavon build --config weavon.yaml --target epub

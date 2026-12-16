@@ -40,6 +40,9 @@ jobs:
       - name: Inline SVG figures into HTML for selectable text
         run: python3 tools/inline-html-svg.py dist/index.html
 
+      - name: Wrap HTML sidebar in <details>
+        run: python3 tools/toc-details.py dist/index.html
+
       - name: Verify build outputs
         run: |
           test -s dist/index.html
