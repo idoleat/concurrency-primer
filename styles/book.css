@@ -49,6 +49,14 @@ pre, p code {
   line-height: 1.1;
 }
 
+div.sourceCode {
+  overflow: visible;
+}
+
+pre.sourceCode {
+  overflow-x: auto;
+}
+
 @media (min-width: 1400px) {
   body {
     grid-template-columns: 300px minmax(0, 1fr);
