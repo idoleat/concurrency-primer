@@ -4,6 +4,8 @@ author:
   - "Ching-Chun (Jim) Huang"
 from: markdown+x_include+x_crossref
 number-sections: true
+lua-filters:
+  - filters/inline-svg.lua
 metadata:
   lang: en
 chapters:
