@@ -1,7 +1,3 @@
-span.smallcaps {
-  font-variant: small-caps;
-}
-
 figure {
   margin: 1.5rem 0;
   text-align: center;
@@ -67,9 +63,4 @@ pre, p code {
     max-width: 120ch;
     padding: 2.5rem 4rem 4rem;
   }
-}
-
-.header-section-number {
-  color: var(--muted);
-  margin-inline-end: 0.25rem;
 }
