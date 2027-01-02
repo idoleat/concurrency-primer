@@ -10,8 +10,7 @@ they can also be utilized for constructing a simple spinlock.
 In this scenario, the flag acts as a shared resource for communication between threads.
 Thus, a spinlock implemented with *Test-and-set* operations ensures that each full [rmw]{.smallcaps} operation on shared resources is performed atomically, as shown in @fig:atomic-types.
 
-::: {#spinlock}
-```c
+```{#spinlock .c}
 atomic_flag af = ATOMIC_FLAG_INIT;
 
 void lock()
@@ -21,7 +20,6 @@ void lock()
 
 void unlock() { atomic_flag_clear(&af); }
 ```
-:::
 
 If we call `lock()` and the previous value is `false`,
 we are the first to acquire the lock,
